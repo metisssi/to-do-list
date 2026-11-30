@@ -2,18 +2,18 @@ import Field from "./Field"
 
 const SearchTaskForm = (props) => {
 
-    const { onSearchInput } = props
+    const { searchQuery, setSearchQuery } = props
 
     return (
         <form className="todo__form"
         onSubmit={(event) => event.preventDefault()}>
            
-        <Field 
-        className="todo-field"
-        label = "Search task"
-        id='search-task'
-        type='sarch'
-        onInput={(event) => onSearchInput(event.target.value) }  />
+        <Field
+  id="search-task"
+  label="Search task"
+  value={searchQuery}
+  onChange={(e) => setSearchQuery(e.target.value)}
+/>
       </form>
     )
 }
