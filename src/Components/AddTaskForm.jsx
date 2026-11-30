@@ -1,4 +1,6 @@
-const AddTaskForm = ({ addTask, newTaskTitle, setNewTaskTitle }) => {
+import Field from "./Field"
+
+const AddTaskForm = ({ addTask, newTaskInputRef }) => {
   const onSubmit = (event) => {
     event.preventDefault()
     addTask()
@@ -6,13 +8,14 @@ const AddTaskForm = ({ addTask, newTaskTitle, setNewTaskTitle }) => {
 
   return (
     <form className="todo__form" onSubmit={onSubmit}>
-      <input
-        value={newTaskTitle}
-        onChange={(event) => setNewTaskTitle(event.target.value)}
+      <Field
+        id="new-task"
+        label="New task title"
+        inputRef={newTaskInputRef}
       />
       <button type="submit">Add</button>
     </form>
   )
-}   
+}
 
 export default AddTaskForm

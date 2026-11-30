@@ -49,6 +49,10 @@
 }
 
 .todo__list,
+.todo__list {
+  max-height: 200px;
+  overflow-y: auto;
+}
 .todo__empty-message {
   &:empty {
     display: none;
