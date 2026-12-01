@@ -1,4 +1,9 @@
-const ToDoInfo = ({ total, done, onDeleteAllButtonClick }) => {
+import { memo } from 'react'
+
+const ToDoInfo = ({ total, done, 
+  onDeleteAllButtonClick } ) => {
+  
+
   return (
     <div className="todo__info">
       <div className="todo__total-tasks">
@@ -15,4 +20,4 @@ const ToDoInfo = ({ total, done, onDeleteAllButtonClick }) => {
   )
 }
 
-export default ToDoInfo
+export default memo(ToDoInfo)
