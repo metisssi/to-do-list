@@ -1,6 +1,11 @@
+import { useContext } from "react"
 import Field from "./Field"
+import { TasksContext } from "../context/TaskContext"
 
-const SearchTaskForm = ({ searchQuery, setSearchQuery }) => {
+const SearchTaskForm = () => {
+  
+  const { searchQuery, setSearchQuery } = useContext(TasksContext)
+  
   return (
     <form className="todo__form" onSubmit={(event) => event.preventDefault()}>
       <Field
