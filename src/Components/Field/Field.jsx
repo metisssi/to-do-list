@@ -1,3 +1,5 @@
+import styles from "./field.module.scss"
+
 const Field = ({
   className = "",
   id,
@@ -8,12 +10,12 @@ const Field = ({
   onChange,
   inputRef,
 }) => (
-  <div className={`field ${className}`}>
-    <label className="field__label" htmlFor={id}>
+  <div className={`${styles.field} ${className}`}>
+    <label className={styles.label} htmlFor={id}>
       {label}
     </label>
     <input
-      className={`field__input ${error ? "is-invalid" : ""}`}
+      className={`${styles.input} ${error ? styles.isInvalid : ""}`}
       id={id}
       placeholder=" "
       autoComplete="off"
@@ -22,7 +24,7 @@ const Field = ({
       onChange={onChange}
       ref={inputRef}
     />
-    {error && <span className="field_error" title={error}>{error}</span>}
+    {error && <span className={syles.error} title={error}>{error}</span>}
   </div>
 )
 

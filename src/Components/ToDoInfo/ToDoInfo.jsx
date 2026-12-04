@@ -1,7 +1,9 @@
 import { memo, useContext, useMemo } from 'react'
-import { TasksContext } from '../context/TaskContext'
+import { TasksContext } from '../../context/TaskContext'
 
-const ToDoInfo = () => {
+const ToDoInfo = (props) => {
+  const {styles} = props
+  
   const { tasks, deleteAllTasks } = useContext(TasksContext)
 
   const total = tasks.length
@@ -11,12 +13,12 @@ const ToDoInfo = () => {
   }, [tasks])
 
   return (
-    <div className="todo__info">
-      <div className="todo__total-tasks">
+    <div className={styles.info}>
+      <div className={styles.totalTasks}>
         Done {done} from {total}
       </div>
       <button
-        className="todo__delete-all-button"
+        className={styles.deleteAlButton}
         type="button"
         onClick={deleteAllTasks}
       >

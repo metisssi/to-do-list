@@ -1,7 +1,7 @@
 import { memo, useContext } from "react"
-import { TasksContext } from "../context/TaskContext"
-import RouterLink from "./RouterLink"
-
+import { TasksContext } from "../../context/TaskContext"
+import RouterLink from "../RouterLink/RouterLink"
+import styles from "./todo-item.module.scss"
 
 const ToDoItem = (props) => {
   const {
@@ -20,24 +20,24 @@ const ToDoItem = (props) => {
 
   return (
     <li
-      className={`todo-item ${className}`}
+      className={`${styles.ToDoItem} ${className}`}
       ref={id === firstIncompleteTaskId ? firstIncompleteTaskRef : null}
     >
       <input
-        className="todo-item__checkbox"
+        className={styles.checkbox}
         id={id}
         type="checkbox"
         checked={isDone}
         onChange={({ target }) => toggleTaskComplete(id, target.checked)}
       />
-      <label className="todo-item__label visually-hidden" htmlFor={id}>
+      <label className={styles.label} htmlFor={id}>
         {title}
       </label>
       <RouterLink to={`/tasks/${id}`} aria-label="task detail page">
         {title}
       </RouterLink>
       <button
-        className="todo-item__delete-button"
+        className={styles.deleteButton}
         type="button"
         aria-label="Delete"
         title="Delete"

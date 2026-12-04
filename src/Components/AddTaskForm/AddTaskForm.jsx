@@ -1,8 +1,11 @@
 import { useContext, useState } from "react"
-import Field from "./Field"
-import { TasksContext } from "../context/TaskContext"
+import Field from "../Field/Field"
+import { TasksContext } from "../../context/TaskContext"
 
-const AddTaskForm = () => {
+const AddTaskForm = (props) => {
+  
+  const { styles } = props
+  
   const {
     addTask,
     newTaskTitle = "",
@@ -34,11 +37,12 @@ const AddTaskForm = () => {
   }
 
   return (
-    <form className="todo__form" onSubmit={onSubmit}>
+    <form className={styles.form} onSubmit={onSubmit}>
       <Field
         id="new-task"
         label="New task title"
         value={newTaskTitle}
+        className={styles.field}
         error={error}
         onChange={onInput}
         inputRef={newTaskInputRef}

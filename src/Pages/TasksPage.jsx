@@ -1,5 +1,5 @@
 import {TasksProvider} from '../context/TaskContext'
-import Todo from '../Components/ToDo'
+import Todo from '../Components/ToDo/ToDo'
 
 const TasksPage = () => {
     return (
