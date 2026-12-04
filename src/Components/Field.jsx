@@ -1,8 +1,19 @@
-const Field = ({ className = '', id, label, type = 'text', value, onChange, inputRef }) => (
+const Field = ({
+  className = "",
+  id,
+  label,
+  type = "text",
+  value,
+  error,
+  onChange,
+  inputRef,
+}) => (
   <div className={`field ${className}`}>
-    <label className="field__label" htmlFor={id}>{label}</label>
+    <label className="field__label" htmlFor={id}>
+      {label}
+    </label>
     <input
-      className="field__input"
+      className={`field__input ${error ? "is-invalid" : ""}`}
       id={id}
       placeholder=" "
       autoComplete="off"
@@ -11,6 +22,7 @@ const Field = ({ className = '', id, label, type = 'text', value, onChange, inpu
       onChange={onChange}
       ref={inputRef}
     />
+    {error && <span className="field_error" title={error}>{error}</span>}
   </div>
 )
 

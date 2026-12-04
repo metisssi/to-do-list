@@ -1,67 +1,52 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import useTaskLocalStorage from "./useTaskLocalStorage"
-
+import tasksApi from "../api/taskApi"
 
 const useTasks = () => {
-
-    const { savedTasks, saveTasks } = useTaskLocalStorage()
-
-    const [tasks, setTasks] = useState(( savedTasks ?? [
-         { id: 'task1', title: 'Buy milk', isDone: false },
-      { id: 'task2', title: 'Pet a cat', isDone: true },
-    ]))
-
+  const [newTaskTitle, setNewTaskTitle] = useState('')
+  const [tasks, setTasks] = useState([])
   const [searchQuery, setSearchQuery] = useState('')
   const newTaskInputRef = useRef(null)
- 
-
-  useEffect(() => {
-    saveTasks(tasks)
-  }, [tasks])
 
   useEffect(() => {
     newTaskInputRef.current?.focus()
+    tasksApi.getAll().then(setTasks)
   }, [])
 
   const deleteAllTasks = useCallback(() => {
     const isConfirmed = confirm('Are you sure you want to delete all?')
 
     if (isConfirmed) {
-      setTasks([])
+      tasksApi.deleteAll(tasks).then(() => setTasks([]))
     }
-  }, [])
+  }, [tasks])
 
   const deleteTask = useCallback((taskId) => {
-    setTasks((prevTasks) => prevTasks.filter(({ id }) => id !== taskId))
+    tasksApi.delete(taskId).then(() => {
+      setTasks((prevTasks) => prevTasks.filter(({ id }) => id !== taskId))
+    })
   }, [])
 
   const toggleTaskComplete = useCallback((taskId, isDone) => {
-    setTasks((prevTasks) =>
-      prevTasks.map((task) =>
-        task.id === taskId ? { ...task, isDone } : task
-      )
-    )
+    tasksApi.toggleTaskComplete(taskId, isDone).then((response) => {
+      if (response.ok) {
+        setTasks((prevTasks) =>
+          prevTasks.map((task) =>
+            task.id === taskId ? { ...task, isDone } : task
+          )
+        )
+      }
+    })
   }, [])
 
-  const addTask = useCallback(() => {
-    const input = newTaskInputRef.current
-    if (!input) return
+  const addTask = useCallback((title) => {
+    const newTask = { title, isDone: false }
 
-    const newTaskTitle = input.value.trim()
-
-    if (newTaskTitle.length > 0) {
-      setTasks((prevTasks) => [
-        ...prevTasks,
-        {
-          id: crypto?.randomUUID?.() ?? Date.now().toString(),
-          title: newTaskTitle,
-          isDone: false,
-        },
-      ])
+    tasksApi.add(newTask).then((addedTask) => {
+      setTasks((prevTasks) => [...prevTasks, addedTask])
+      setNewTaskTitle('')
       setSearchQuery('')
-      input.value = ''
-      input.focus()
-    }
+      newTaskInputRef.current?.focus()
+    })
   }, [])
 
   const filteredTasks = useMemo(() => {
@@ -74,19 +59,19 @@ const useTasks = () => {
       : null
   }, [searchQuery, tasks])
 
-
-  
   return {
-  tasks,
-  filteredTasks,
-  deleteTask,
-  deleteAllTasks,
-  toggleTaskComplete,
-  searchQuery,
-  setSearchQuery,
-  newTaskInputRef,
-  addTask,
-}
+    tasks,
+    filteredTasks,
+    deleteTask,
+    deleteAllTasks,
+    toggleTaskComplete,
+    searchQuery,
+    setSearchQuery,
+    newTaskTitle,
+    setNewTaskTitle,
+    newTaskInputRef,
+    addTask,
+  }
 }
 
 export default useTasks

@@ -1,15 +1,15 @@
 import { useRef } from "react"
 
-const useIncompleteTaskScroll = (tasks) => {
+const useIncompleteTaskScroll = (tasks = []) => {
+  const firstIncompleteTaskRef = useRef(null)
+  const firstIncompleteTaskId = Array.isArray(tasks)
+    ? tasks.find(({ isDone }) => !isDone)?.id
+    : undefined
 
-     const firstIncompleteTaskRef = useRef(null)
-     const firstIncompleteTaskId = tasks.find(({ isDone }) => !isDone)?.id
-
-     return {
-        firstIncompleteTaskRef,
-        firstIncompleteTaskId
-     }
-
+  return {
+    firstIncompleteTaskRef,
+    firstIncompleteTaskId,
+  }
 }
 
 export default useIncompleteTaskScroll

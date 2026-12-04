@@ -1,6 +1,7 @@
 import { createContext, useMemo } from "react"
 import useTasks from "../hooks/useTask"
 import useIncompleteTaskScroll from "../hooks/useIncompleteTaskScroll"
+
 export const TasksContext = createContext(null)
 
 export const TasksProvider = ({ children }) => {
@@ -12,14 +13,14 @@ export const TasksProvider = ({ children }) => {
     toggleTaskComplete,
     searchQuery,
     setSearchQuery,
+    newTaskTitle,
+    setNewTaskTitle,
     newTaskInputRef,
     addTask,
   } = useTasks()
 
   const { firstIncompleteTaskRef, firstIncompleteTaskId } =
-    useIncompleteTaskScroll(
-        
-    )
+    useIncompleteTaskScroll(tasks)
 
   const value = useMemo(
     () => ({
@@ -32,17 +33,24 @@ export const TasksProvider = ({ children }) => {
       toggleTaskComplete,
       searchQuery,
       setSearchQuery,
+      newTaskTitle,
+      setNewTaskTitle,
       newTaskInputRef,
       addTask,
     }),
     [
       tasks,
       filteredTasks,
+      firstIncompleteTaskRef,
       firstIncompleteTaskId,
       deleteTask,
       deleteAllTasks,
       toggleTaskComplete,
       searchQuery,
+      setSearchQuery,
+      newTaskTitle,
+      setNewTaskTitle,
+      newTaskInputRef,
       addTask,
     ]
   )
