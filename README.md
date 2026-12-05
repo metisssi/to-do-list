@@ -22,7 +22,7 @@ Full-stack task manager: React frontend, Express API, PostgreSQL database.
 
 ![Search with highlighting](screenshots/search.png)
 
-![Task page](![alt text](image.png))
+![Task page](screenshots/task-page.png)
 
 ## Tech stack
 
