@@ -26,7 +26,7 @@ import styles from "./Todo.module.scss"
   >
     Show first incomplete task
   </Button>
-        <ToDoList />
+        <ToDoList styles={styles} />
       </div>
     )
   }

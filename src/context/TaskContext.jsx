@@ -17,6 +17,8 @@ export const TasksProvider = ({ children }) => {
     setNewTaskTitle,
     newTaskInputRef,
     addTask,
+    disappearingTaskId,
+    appearingTaskId
   } = useTasks()
 
   const { firstIncompleteTaskRef, firstIncompleteTaskId } =
@@ -37,6 +39,8 @@ export const TasksProvider = ({ children }) => {
       setNewTaskTitle,
       newTaskInputRef,
       addTask,
+      disappearingTaskId,
+      appearingTaskId
     }),
     [
       tasks,
@@ -52,6 +56,8 @@ export const TasksProvider = ({ children }) => {
       setNewTaskTitle,
       newTaskInputRef,
       addTask,
+      disappearingTaskId,
+      appearingTaskId
     ]
   )
 

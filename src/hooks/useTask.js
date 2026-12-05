@@ -5,6 +5,10 @@ const useTasks = () => {
   const [newTaskTitle, setNewTaskTitle] = useState('')
   const [tasks, setTasks] = useState([])
   const [searchQuery, setSearchQuery] = useState('')
+  const [appearingTaskId, setApearingTaskId] = useState(null)
+  const [disappearingTaskId, setDisappearingTaskId] = useState(null)    
+
+
   const newTaskInputRef = useRef(null)
 
   useEffect(() => {
@@ -20,11 +24,16 @@ const useTasks = () => {
     }
   }, [tasks])
 
-  const deleteTask = useCallback((taskId) => {
-    tasksApi.delete(taskId).then(() => {
+const deleteTask = useCallback((taskId) => {
+  tasksApi.delete(taskId).then(() => {
+    setDisappearingTaskId(taskId)
+
+    setTimeout(() => {
       setTasks((prevTasks) => prevTasks.filter(({ id }) => id !== taskId))
-    })
-  }, [])
+      setDisappearingTaskId(null)
+    }, 400)
+  })
+}, [])
 
   const toggleTaskComplete = useCallback((taskId, isDone) => {
     tasksApi.toggleTaskComplete(taskId, isDone).then((response) => {
@@ -46,6 +55,10 @@ const useTasks = () => {
       setNewTaskTitle('')
       setSearchQuery('')
       newTaskInputRef.current?.focus()
+      setApearingTaskId(addedTask.id)
+      setTimeout(() => {
+        setApearingTaskId(null)
+      }, 400)
     })
   }, [])
 
@@ -71,6 +84,8 @@ const useTasks = () => {
     setNewTaskTitle,
     newTaskInputRef,
     addTask,
+    disappearingTaskId,
+    appearingTaskId
   }
 }
 
