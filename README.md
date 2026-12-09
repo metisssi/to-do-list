@@ -1,12 +1,12 @@
 # To Do List
 
-Full-stack task manager: React frontend, Express API, PostgreSQL database.
+Full-stack task manager: React frontend, REST API (Express or Spring Boot), PostgreSQL database.
 
 **Live demo:** https://to-do-list-1-ek89.onrender.com
 **API:** https://to-do-list-q5uc.onrender.com/tasks
 
 > The API runs on a free hosting plan and sleeps when idle, so the first
-> request can take about a minute.
+> request can take about a minute. The live demo uses the Express backend.
 
 ![Main page](screenshots/main.png)
 
@@ -24,20 +24,40 @@ Full-stack task manager: React frontend, Express API, PostgreSQL database.
 
 ![Task page](screenshots/task-page.png)
 
+## Two backends, one API
+
+The repository contains two implementations of the same REST API. The React app works with either of them without changes.
+
+| Folder | Stack | Status |
+| --- | --- | --- |
+| `backend/` | Node.js, Express, `pg` | Deployed on Render |
+| `backend-spring/` | Java 25, Spring Boot 4, Spring Data JPA, Flyway | Runs locally (a Java rewrite of the same API) |
+
 ## Tech stack
 
 - **Frontend:** React, Vite, SCSS modules, Feature-Sliced Design structure
-- **Backend:** Node.js, Express, `pg`
-- **Database:** PostgreSQL (Neon)
+- **Backend (Express):** Node.js, Express, `pg`
+- **Backend (Spring Boot):** Java, Spring Web, Spring Data JPA (Hibernate), Bean Validation, Flyway migrations, Docker Compose for the local database
+- **Database:** PostgreSQL (Neon in production, a Docker container locally)
 - **Hosting:** Render (API and static site)
 
 ## Project structure
 
 ```
-frontend/   React app
+frontend/        React app
   src/app, pages, widgets, features, entities, shared
-backend/    Express API
+backend/         Express API
   src/routes, controllers, repositories, middleware
+backend-spring/  Spring Boot API
+  src/main/java/com/example/todo/
+    controllers/   HTTP endpoints
+    services/      business logic
+    repositories/  database access (Spring Data JPA)
+    entities/      JPA entities (the tasks table)
+    dto/           request and response objects with validation
+    exceptions/    custom exceptions and the global error handler
+    config/        CORS configuration
+  src/main/resources/db/migration/   Flyway SQL migrations
 ```
 
 ## API
@@ -50,9 +70,40 @@ backend/    Express API
 | PATCH  | /tasks/:id | Set `{ isDone }`     |
 | DELETE | /tasks/:id | Delete a task        |
 
+A task looks like `{ "id": 1, "title": "Buy milk", "isDone": false }`.
+Errors are returned as `{ "error": "..." }`: `400` for invalid input (empty title, title longer than 200 characters, missing `isDone`) and `404` when a task does not exist.
+
+The Spring Boot version also accepts an optional `isDone` when creating a task.
+
 ## Run locally
 
-### 1. Database
+The frontend works with either backend. Both backends use port 3001, so run only one of them at a time.
+
+### Option A: Spring Boot backend
+
+Requirements: JDK 25 and Docker.
+
+```bash
+cd backend-spring
+docker compose up -d        # PostgreSQL on localhost:5433
+./mvnw spring-boot:run      # API on http://localhost:3001
+```
+
+The `tasks` table is created automatically by the Flyway migration on the first start, so no manual SQL is needed.
+
+Settings are read from environment variables, and the defaults match the Docker database:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `PORT` | `3001` | Server port |
+| `DATABASE_URL` | `jdbc:postgresql://localhost:5433/todo` | Database address (JDBC format) |
+| `DB_USER` | `todo` | Database user |
+| `DB_PASSWORD` | `todo` | Database password |
+| `APP_CORS_ORIGINS` | `http://localhost:5173` | Allowed frontend addresses, comma separated |
+
+### Option B: Express backend
+
+#### 1. Database
 
 Create a PostgreSQL database (for example on Neon) and run:
 
@@ -64,7 +115,7 @@ CREATE TABLE tasks (
 );
 ```
 
-### 2. Backend
+#### 2. Backend
 
 ```bash
 cd backend
@@ -83,7 +134,7 @@ npm run dev
 
 The API starts on http://localhost:3001.
 
-### 3. Frontend
+### Frontend
 
 ```bash
 cd frontend
