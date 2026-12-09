@@ -1,0 +1,5 @@
+CREATE TABLE tasks (
+    id      BIGSERIAL PRIMARY KEY,
+    title   VARCHAR(200) NOT NULL,
+    is_done BOOLEAN NOT NULL DEFAULT FALSE
+);
